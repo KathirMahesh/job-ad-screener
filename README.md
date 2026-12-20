@@ -28,6 +28,7 @@ Decision: SKIP   [offline]
 
    Claude has to fix it and resubmit. The tests include a run where the model claims a skill it doesn't have and has to correct itself.
 4. **Offline mode.** `--offline` runs the same rules and guardrails with a keyword scan in place of the model. It needs no API key and costs nothing.
+5. **Chat mode.** `--chat` lets you paste ads one after another and ask follow-ups about the last verdict: `why` (the deciding lines from the ad), `gaps` (missing skills, split into ones you're already learning and ones you haven't started), `have`, `skills`. It runs offline.
 
 ## Run it
 
@@ -36,6 +37,7 @@ pip install -r requirements.txt
 python -m job_screener examples/junior_dotnet.txt --offline   # no API call
 python -m job_screener examples/junior_dotnet.txt             # uses Claude
 python -m job_screener ad.txt --json                          # machine-readable output
+python -m job_screener --chat                                 # paste ads one after another
 ```
 
 Claude mode uses `claude-opus-5-5` through the Anthropic Python SDK. Sign in with `ant auth login`, or set `ANTHROPIC_API_KEY`.
@@ -48,7 +50,7 @@ Edit `job_screener/profile.json` to screen against a different profile.
 python -m unittest discover -s tests -t .
 ```
 
-27 tests cover the rule patterns, skill aliases, every guardrail, offline mode on the example ads, and the agent loop against a scripted fake client (no network needed).
+38 tests cover the rule patterns, skill aliases, every guardrail, offline mode on the example ads, chat mode conversations, and the agent loop against a scripted fake client (no network needed).
 
 ## Layout
 
@@ -60,6 +62,7 @@ job_screener/
   tools.py      tool functions, tool schemas, guardrails
   agent.py      Claude tool-use loop
   offline.py    keyword-based offline mode
+  chat.py       chat mode
   __main__.py   command line
 tests/          unittest suite
 examples/       sample job ads
