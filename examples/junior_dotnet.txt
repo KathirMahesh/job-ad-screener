@@ -1,0 +1,12 @@
+Junior Software Developer - Melbourne (Hybrid)
+
+We build point-of-sale software for hospitality venues. You will join a small team
+working on our ASP.NET web platform and its integrations with payment terminals.
+
+About you:
+- 0-2 years of commercial experience, graduates welcome
+- C#, .NET and SQL Server
+- REST APIs and JSON
+- JavaScript for front-end work; React is a plus
+- Git and Agile ways of working
+- Full working rights in Australia

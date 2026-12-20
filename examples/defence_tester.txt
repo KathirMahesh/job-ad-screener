@@ -1,0 +1,8 @@
+Software Test Analyst - Canberra
+
+Join our defence programme testing mission systems software.
+
+Requirements:
+- Must be an Australian citizen and able to obtain and maintain a Baseline security clearance
+- Manual and automated testing with Selenium
+- Jira and defect reporting

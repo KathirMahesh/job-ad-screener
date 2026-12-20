@@ -1,0 +1,6 @@
+Senior Backend Engineer
+
+We need someone to own our payments services.
+- 6+ years of backend experience
+- Go and Kubernetes in production
+- PostgreSQL, Kafka
