@@ -1,0 +1,24 @@
+{
+  "name": "Kathir Maheswaran",
+  "location": "Melbourne, Australia",
+  "work_rights": {
+    "full_work_rights": true,
+    "valid_until": "2029-08",
+    "needs_sponsorship": false,
+    "australian_citizen": false,
+    "permanent_resident": false
+  },
+  "security_clearance": null,
+  "years_experience": 0.5,
+  "max_years_stretch": 2,
+  "skills": [
+    "C#", ".NET", "ASP.NET", "Python", "Java", "JavaScript", "SQL", "C", "C++", "HTML", "CSS",
+    "Node.js", "REST APIs", "JSON", "Postman",
+    "SQL Server", "MySQL", "AWS", "Azure", "IAM",
+    "Selenium", "Manual testing", "Automated testing", "Defect reporting",
+    "Git", "GitHub", "Jira", "Agile", "Docker", "Linux", "Bash",
+    "WebUSB", "WebSerial", "Claude API", "OpenCV", "Machine learning",
+    "Windows", "macOS", "Microsoft 365", "IT support"
+  ],
+  "learning": ["React", "TypeScript", "Spring Boot", "GitHub Actions"]
+}
