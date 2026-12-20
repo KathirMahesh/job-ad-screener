@@ -32,11 +32,20 @@ def print_report(result: dict) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="job_screener", description="Screen a job ad against your profile.")
-    p.add_argument("ad", help="Path to a text file with the job ad, or - for stdin")
+    p.add_argument("ad", nargs="?", help="Path to a text file with the job ad, or - for stdin")
+    p.add_argument("--chat", action="store_true", help="Chat mode: paste ads one after another (offline)")
     p.add_argument("--offline", action="store_true", help="Rules + keyword matching only, no API call")
     p.add_argument("--profile", default=str(DEFAULT_PROFILE), help="Path to a profile JSON")
     p.add_argument("--json", action="store_true", help="Print the result as JSON")
     args = p.parse_args(argv)
+
+    if args.chat:
+        from .chat import run
+        run(Profile.load(args.profile), sys.stdin,
+            prompt=lambda: print("\n> ", end="", flush=True))
+        return 0
+    if not args.ad:
+        p.error("give a job ad file, or use --chat")
 
     ad_text = sys.stdin.read() if args.ad == "-" else Path(args.ad).read_text(encoding="utf-8")
     profile = Profile.load(args.profile)
